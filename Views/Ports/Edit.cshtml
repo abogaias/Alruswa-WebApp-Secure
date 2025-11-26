@@ -1,0 +1,59 @@
+@model Alruswa.WebApp.Models.Port
+
+@{
+    ViewData["Title"] = "تعديل ميناء";
+}
+
+<h1>تعديل ميناء</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="form-group">
+                <label asp-for="Name" class="control-label">الاسم بالعربي *</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="NameEn" class="control-label">الاسم بالإنجليزي *</label>
+                <input asp-for="NameEn" class="form-control" />
+                <span asp-validation-for="NameEn" class="text-danger"></span>
+            </div>
+                   <div class="form-group">
+                <label asp-for="PortCode" class="control-label">كود الميناء </label>
+                <input asp-for="PortCode" class="form-control" placeholder="LYTIP" />
+                <span asp-validation-for="PortCode" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Type" class="control-label">نوع الميناء</label>
+                <select asp-for="Type" class="form-control">
+                    <option value="بحري">بحري</option>
+                    <option value="جوي">جوي</option>
+                    <option value="بري">بري</option>
+                </select>
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Country" class="control-label">البد</label>
+                <textarea asp-for="Country" class="form-control" rows="3" placeholder="أدخل البلد "></textarea>
+                <span asp-validation-for="Country" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mt-3">
+                <input type="submit" value="حفظ التعديلات" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">عودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

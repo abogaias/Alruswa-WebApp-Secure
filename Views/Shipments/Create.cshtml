@@ -1,0 +1,184 @@
+@model Alruswa.WebApp.ViewModels.ShipmentCreateViewModel
+
+@{
+    ViewData["Title"] = "إضافة شحنة جديدة";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-ship"></i> إضافة شحنة جديدة
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row">
+                            <!-- العمود الأول -->
+                            <div class="col-md-6">
+                                <!-- المورد -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">المورد *</label>
+                                    <select name="SupplierId" class="form-select" required>
+                                        <option value="">-- اختر المورد --</option>
+                                        @foreach (var supplier in Model.Suppliers)
+                                        {
+                                            <option value="@supplier.Id">@supplier.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+
+                                <!-- ميناء التحميل -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">ميناء التحميل *</label>
+                                    <select name="LoadingPortId" class="form-select" required>
+                                        <option value="">-- اختر ميناء التحميل --</option>
+                                        @foreach (var port in Model.Ports)
+                                        {
+                                            <option value="@port.Id">@port.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+
+                                <!-- ميناء العبور -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">ميناء العبور</label>
+                                    <select name="TransitPortId" class="form-select">
+                                        <option value="">-- اختر ميناء العبور (اختياري) --</option>
+                                        @foreach (var port in Model.Ports)
+                                        {
+                                            <option value="@port.Id">@port.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+
+                                <!-- ميناء الوصول -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">ميناء الوصول *</label>
+                                    <select name="ArrivalPortId" class="form-select" required>
+                                        <option value="">-- اختر ميناء الوصول --</option>
+                                        @foreach (var port in Model.Ports)
+                                        {
+                                            <option value="@port.Id">@port.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- العمود الثاني -->
+                            <div class="col-md-6">
+                                <!-- السفينة -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">السفينة *</label>
+                                    <select name="VesselId" class="form-select" required>
+                                        <option value="">-- اختر السفينة --</option>
+                                        @foreach (var vessel in Model.Vessels)
+                                        {
+                                            <option value="@vessel.Id">@vessel.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+
+                                <!-- الوكيل -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">الوكيل *</label>
+                                    <select name="AgentId" class="form-select" required>
+                                        <option value="">-- اختر الوكيل --</option>
+                                        @foreach (var agent in Model.Agents)
+                                        {
+                                            <option value="@agent.Id">@agent.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+
+                                <!-- الخط الملاحي -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">الخط الملاحي *</label>
+                                    <select name="LineId" class="form-select" required>
+                                        <option value="">-- اختر الخط الملاحي --</option>
+                                        @foreach (var line in Model.Lines)
+                                        {
+                                            <option value="@line.Id">@line.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+
+                                <!-- العميل -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">العميل *</label>
+                                    <select name="CustomerId" class="form-select" required>
+                                        <option value="">-- اختر العميل --</option>
+                                        @foreach (var customer in Model.Customers)
+                                        {
+                                            <option value="@customer.Id">@customer.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الصف الثاني -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- رقم البيان الرئيسي -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">رقم البيان الرئيسي (MBL) *</label>
+                                    <input name="MasterBillNo" class="form-control" placeholder="أدخل رقم البيان الرئيسي" required />
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <!-- تاريخ الوصول المتوقع -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label">تاريخ الوصول المتوقع *</label>
+                                    <input name="ExpectedArrivalDate" type="date" class="form-control" required />
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الإجراءات -->
+                        <div class="form-group mt-4">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> حفظ الشحنة
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-right"></i> عودة للقائمة
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('input[name="ExpectedArrivalDate"]');
+            if (dateInput && !dateInput.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+            }
+        });
+    </script>
+}

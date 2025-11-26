@@ -1,0 +1,74 @@
+@model Alruswa.WebApp.Models.Client
+
+@{
+    ViewData["Title"] = "تعديل عميل";
+}
+
+<h1>تعديل عميل</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="form-group">
+                <label asp-for="Name" class="control-label">الاسم بالعربي *</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="NameEn" class="control-label">الاسم بالإنجليزي *</label>
+                <input asp-for="NameEn" class="form-control" />
+                <span asp-validation-for="NameEn" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Type" class="control-label">نوع العميل *</label>
+                <select asp-for="Type" class="form-control">
+                    <option value="">-- اختر نوع العميل --</option>
+                    <option value="شركة">شركة</option>
+                    <option value="فرد">فرد</option>
+                    <option value="جهة حكومية">جهة حكومية</option>
+                    <option value="مؤسسة">مؤسسة</option>
+                </select>
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Phone" class="control-label">رقم الهاتف</label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Email" class="control-label">البريد الإلكتروني</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Address" class="control-label">العنوان</label>
+                <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="CreditLimit" class="control-label">حد الائتمان (ريال سعودي)</label>
+                <input asp-for="CreditLimit" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="CreditLimit" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mt-3">
+                <input type="submit" value="حفظ التعديلات" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">عودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
